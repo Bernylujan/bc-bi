@@ -248,7 +248,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .journey-timeline span { position: relative; width: 100%; height: 3px; border-radius: 999px; background: #526b91; overflow: hidden; }
     .journey-timeline button[aria-pressed="true"] span, .journey-timeline button[data-complete] span { background: #89b2dd; }
     .journey-timeline i { position: absolute; inset: 0; border-radius: inherit; background: #b9f4e7; transform-origin: left; }
-    .journey-controls .journey-play { min-width: 76px; text-align: end; }
     .portfolio { background: var(--paper); }
     .portfolio .section-intro { margin-bottom: clamp(27px, 4vw, 58px); }
     .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: center; gap: clamp(18px, 5.5vw, 74px); border-top: 1px solid var(--rule); padding: clamp(22px, 3.5vw, 48px) clamp(0px, 4vw, 48px); }
@@ -532,6 +531,400 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     </style>
   </noscript>
+  <style>
+    main > .section, #bcbi-services-preview {
+      padding-block-start: min(var(--section-pad), 88px);
+    }
+    @media (min-width: 721px) and (max-width: 1100px) {
+      .about-section .section-intro { align-items: start; }
+    }
+    .header-inner > .brand .symbol { position: relative; }
+    .header-inner > .brand .symbol::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 11% 34%, #92eaff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 26% 13%, #bca3ff 1px, transparent 2px),
+        radial-gradient(circle at 78% 18%, #a8f2ff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 92% 61%, #a597ff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 70% 90%, #86dfff 1px, transparent 2px);
+    }
+    .hero-art .orbit i.satellite {
+      left: var(--dot-x);
+      top: var(--dot-y);
+      width: var(--dot-size, 5px);
+      height: var(--dot-size, 5px);
+      margin: 0;
+      transform: translate(-50%, -50%);
+      background: var(--dot-glow, #a8f2ff);
+      box-shadow: 0 0 9px 2px var(--dot-glow, #a8f2ff);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-bcbi-entry]:not(:focus-within) {
+        translate: 0 clamp(46px, 6.8vw, 68px);
+      }
+      [data-bcbi-entry="visual"]:not(:focus-within) { opacity: .84; }
+    }
+  </style>
+  <style>
+    .project-demo .status{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 11px 0;font-size:8px;font-weight:750;color:#18253b}
+    .project-demo .appbar{margin:0;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;border-bottom:1px solid var(--edge);background:var(--soft)}
+    .project-demo .content{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px;padding:10px 10px 14px}
+    .project-demo .eyebrow{color:var(--app);font-size:8px;text-transform:uppercase;letter-spacing:.075em;font-weight:850}
+    .project-demo .title{font-size:17px;font-weight:850;line-height:1.06;letter-spacing:-.04em}
+    .project-demo .appcopy{color:#4b5870}
+    .project-demo .field,.project-demo .row,.project-demo .panel{padding:6px 7px;border:1px solid var(--edge);border-radius:7px;background:#fff}
+    .project-demo .field b,.project-demo .row b{display:block;font-size:10px}
+    .project-demo .field small,.project-demo .row small{font-size:8px;color:#59657a}
+    .project-demo .panel{background:var(--soft)}
+    .project-demo .row{display:flex;align-items:center;gap:6px;justify-content:space-between}
+    .project-demo .chip{display:inline-block;border-radius:10px;background:var(--soft);color:var(--app);padding:3px 5px;font-size:7.5px;font-weight:800;white-space:nowrap}
+    .project-demo .cta{background:var(--button);color:var(--on);margin-top:auto;padding:7px 5px;text-align:center;border-radius:7px;font-size:9px;font-weight:850}
+    .project-demo .nav{display:flex;justify-content:space-around;border-top:1px solid var(--edge);padding:5px 3px 11px;color:#49546a;font-size:7px;background:#fff}
+    .project-demo .nav b{color:var(--app)}
+    .project-demo .map{height:91px;position:relative;overflow:hidden;border-radius:7px;border:1px solid var(--edge);background:
+linear-gradient(29deg,transparent 43%,#fff 44% 50%,transparent 51%),
+linear-gradient(113deg,transparent 36%,#fff 37% 44%,transparent 45% 69%,#fff 70% 74%,transparent 75%),
+repeating-linear-gradient(0deg,#e5eddb 0 13px,#f1f4e9 14px 26px)}
+    .project-demo .pin{position:absolute;left:54%;top:45%;display:grid;place-items:center;background:var(--button);color:var(--on);border:2px solid #fff;border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:900;box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 24%,transparent)}
+    .project-demo .pin.second{left:27%;top:67%;width:15px;height:15px;font-size:7px}
+    .project-demo .map-label{position:absolute;top:8px;left:8px;background:#fff;padding:3px 5px;border-radius:4px;font-weight:750;font-size:8px}
+    .project-demo .avatar,.project-demo .success{display:grid;place-items:center;color:var(--ink);background:var(--soft);border:1px solid var(--edge);font-weight:900}
+    .project-demo .avatar{height:31px;width:31px;border-radius:50%;flex:none}
+    .project-demo .success{height:58px;width:58px;border-radius:18px;align-self:center;margin:8px 0 4px;font-size:28px;color:var(--app)}
+    .project-demo .times{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .project-demo .times span{padding:7px 1px;text-align:center;border:1px solid var(--edge);border-radius:6px;font-weight:750}
+    .project-demo .times .sel{color:#fff;background:#0046a6;border-color:#0046a6}
+    #kaab .project-demo .appbar{background:#20272d;color:white}
+    .project-demo .metric{font-size:21px;font-weight:850;letter-spacing:-.04em}
+    .project-demo .warn{border-left:3px solid #b97a00}
+    .project-demo .map{ height:123px; background:#eff1e9; }
+    .project-demo .map canvas{ position:absolute; inset:0; width:100%; height:100%; }
+    .project-demo .map-label{ z-index:1; top:5px; left:5px; padding:2px 4px; box-shadow:0 1px 3px #25352318; }
+    .project-demo .map-scale{ position:absolute; z-index:1; right:5px; bottom:4px; padding:1px 4px; color:#314558; background:#fffffff1; border-radius:3px; font-size:6.5px; font-weight:700; }
+    .project-demo .pin,.project-demo .pin.second{ display:none; }
+    #proyectos { background:#fff; }
+    .project-demo {
+      width:100%; min-width:0; margin:0;
+      --app:#426e07; --accent:#7bcb06; --ink:#003d6c; --soft:#f2f8e9;
+      --edge:#d8e7ca; --button:#386109; --on:#fff;
+    }
+    #autoflash .project-demo {
+      --app:#0046a6; --accent:#e10613; --ink:#171a20; --soft:#eef4fc;
+      --edge:#d4e1f3; --button:#cb0814;
+    }
+    #kaab .project-demo {
+      --app:#685006; --accent:#fec305; --ink:#20272d; --soft:#fff7df;
+      --edge:#eee1b4; --button:#fec305; --on:#20272d;
+    }
+    .portfolio .feature {
+      grid-template-columns:minmax(0,390px) minmax(0,236px);
+      justify-content:center;
+      column-gap:clamp(28px,5.5vw,78px);
+    }
+    .portfolio .feature-reverse { grid-template-columns:minmax(0,236px) minmax(0,390px); }
+    .feature-reverse .project-demo { order:-1; }
+    .project-demo { --app-cycle:4s; --app-tap-duration:320ms; }
+    .project-demo .app-handset { position:relative; width:min(100%,236px); margin-inline:auto; }
+    .project-demo .device { width:100%; }
+    .project-demo .app-progress {
+      display:grid; grid-template-columns:repeat(3,17px); gap:4px;
+      color:var(--app); margin-left:auto;
+    }
+    #kaab .project-demo .app-progress { color:var(--accent); }
+    .project-demo .app-progress span {
+      position:relative; display:block; height:3px; overflow:hidden;
+      border-radius:99px; background:color-mix(in srgb,currentColor 24%,transparent);
+    }
+    .project-demo .app-progress span::before {
+      content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor;
+      transform-origin:left; transform:scaleX(0);
+    }
+    .project-demo .app-progress [data-complete]::before { transform:scaleX(1); }
+    .project-demo .app-progress [data-active]::before {
+      animation:app-progress-fill var(--app-cycle) linear both paused;
+    }
+    .project-demo[data-playing] .app-progress [data-active]::before { animation-play-state:running; }
+    @keyframes app-progress-fill { to { transform:scaleX(1); } }
+    @media (prefers-reduced-motion:reduce) {
+      .project-demo .app-progress [data-active]::before { animation-timing-function:steps(1,end); }
+    }
+    @media (max-width:375px) {
+      .project-demo .app-handset { padding-bottom:32px; }
+      .project-demo .app-handset .app-playback { left:auto; right:0; bottom:-5px; }
+    }
+    .project-demo .device .screen {
+      background:#fff; overflow:hidden; color:var(--ink); font-size:12px; line-height:1.32;
+      border:1px solid #232631; box-shadow:none;
+      clip-path:inset(0 round 15% / 7.3%);
+      display:flex; flex-direction:column; text-align:left;
+    }
+    .project-demo .status { height:34px; font-size:9px; }
+    .project-demo .appbar { gap:6px; font-size:13px; margin-inline:2px; }
+    .project-demo .app-scenes,.project-demo .app-scene {
+      display:flex; flex-direction:column; flex:1; min-height:0;
+    }
+    .project-demo .app-scene[hidden],.project-demo .app-playback[hidden] { display:none; }
+    .project-demo .app-scene .content { justify-content:flex-start; overflow:auto; scrollbar-width:thin; }
+    .project-demo .app-scene .cta {
+      border:0; font-family:inherit; display:block; width:100%; flex:none;
+      min-height:34px; cursor:pointer;
+    }
+    .project-demo .app-scene .cta:disabled { cursor:default; }
+    .project-demo .app-scene .cta { position:relative; isolation:isolate; }
+    .project-demo .cta::before,.project-demo .cta::after {
+      content:""; position:absolute; opacity:0; pointer-events:none;
+    }
+    .project-demo .cta::before { inset:0; border-radius:inherit; background:currentColor; }
+    .project-demo .cta::after {
+      width:25px; height:25px; left:85%; top:50%; border-radius:50%;
+      border:2px solid currentColor; translate:-50% -50%;
+      background:radial-gradient(circle,currentColor 0 3px,transparent 4px);
+      box-shadow:0 0 0 2px #08163365;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .project-demo .app-scene:not([hidden]) .cta::before {
+        animation:app-auto-press var(--app-cycle) linear both paused;
+      }
+      .project-demo .app-scene:not([hidden]) .cta::after {
+        animation:app-auto-touch var(--app-cycle) linear both paused;
+      }
+      .project-demo[data-playing] .app-scene:not([hidden]) .cta::before,
+      .project-demo[data-playing] .app-scene:not([hidden]) .cta::after { animation-play-state:running; }
+      .project-demo .app-scene:not([hidden]) .cta[data-tapped]::before {
+        animation:app-manual-press var(--app-tap-duration) ease-out both;
+      }
+      .project-demo .app-scene:not([hidden]) .cta[data-tapped]::after {
+        animation:app-manual-touch var(--app-tap-duration) ease-out both;
+      }
+      @keyframes app-auto-press {
+        0%,82%,100% { opacity:0; }
+        88% { opacity:.33; }
+      }
+      @keyframes app-auto-touch {
+        0%,73% { opacity:0; translate:-15% 25%; scale:.85; }
+        82% { opacity:1; translate:-50% -50%; scale:1; }
+        88% { opacity:1; translate:-50% -50%; scale:.7; }
+        98%,100% { opacity:0; translate:-50% -50%; scale:1.5; }
+      }
+      @keyframes app-manual-press {
+        0% { opacity:.33; }
+        100% { opacity:0; }
+      }
+      @keyframes app-manual-touch {
+        0% { opacity:1; scale:.7; }
+        35% { opacity:1; scale:1; }
+        100% { opacity:0; scale:1.5; }
+      }
+    }
+    .project-demo .app-playback {
+      position:absolute; left:calc(100% + 4px); bottom:-5px; z-index:1;
+      width:44px; height:44px; display:grid; place-items:center;
+      padding:0; border:0; background:transparent; color:#42536b; cursor:pointer;
+    }
+    .project-demo .app-playback span {
+      display:grid; place-items:center; width:23px; height:23px;
+      border:1px solid #d7e0eb; border-radius:50%; background:#f4f7fb;
+    }
+    .project-demo .app-playback span::before {
+      content:""; width:7px; height:8px; border-inline:2px solid currentColor;
+    }
+    .project-demo .app-playback[data-paused] span::before {
+      width:0; height:0; margin-left:2px; border:0;
+      border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid currentColor;
+    }
+    .project-demo .app-playback:hover span { background:#e8eff8; }
+    .project-demo .app-playback[hidden] { display:none; }
+    .project-demo .app-playback:focus-visible,.project-demo .cta:focus-visible { outline:2px solid var(--app); outline-offset:2px; }
+    .project-demo .map { flex:none; }
+    .project-demo .app-kicker,.project-demo .eyebrow { line-height:1.2; }
+    .project-demo .app-scene .nav { flex:none; margin-inline:2px; padding-bottom:13px; }
+    @media (prefers-reduced-motion:no-preference) {
+      .project-demo .app-scene.entering .content > * {
+        animation:portfolio-app-enter .42s cubic-bezier(.2,.65,.24,1) backwards;
+      }
+      .project-demo .app-scene.entering .content > :nth-child(3) { animation-delay:.06s; }
+      .project-demo .app-scene.entering .content > :nth-child(4) { animation-delay:.11s; }
+      @keyframes portfolio-app-enter {
+        from { opacity:.4; translate:0 9px; }
+        to { opacity:1; translate:none; }
+      }
+    }
+    @media (max-width:720px) {
+      .portfolio .feature,.portfolio .feature-reverse { grid-template-columns:minmax(0,1fr); justify-items:start; }
+      .portfolio .feature-reverse .project-demo { order:0; }
+    }
+  </style>
+  <style>
+    #como-trabajamos .mini-label { font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    #como-trabajamos .layout { display:grid; grid-template-columns:.95fr 1.05fr; min-width:0; }
+    #como-trabajamos .selection { padding:22px; border-right:1px solid var(--line); min-width:0; }
+    #como-trabajamos .selection h3, #como-trabajamos .surface h3 { margin-bottom:13px; font-size:1.18rem; line-height:1.2; letter-spacing:-.035em; }
+    #como-trabajamos .option-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    #como-trabajamos .option { text-align:left; width:100%; padding:10px; min-height:84px; color:var(--ink); background:#f3f6fe; border:1px solid var(--line); border-radius:11px; }
+    #como-trabajamos .option[data-selected] { border-color:#299381; background:#e1faf3; }
+    #como-trabajamos .option:hover { border-color:#6187b6; }
+    #como-trabajamos .option strong, #como-trabajamos .option small { display:block; }
+    #como-trabajamos .option strong { line-height:1.18; font-size:.91rem; }
+    #como-trabajamos .option small { color:var(--muted); line-height:1.25; font-size:.77rem; margin-top:4px; }
+    #como-trabajamos .selection .help { color:var(--muted); margin-top:12px; font-size:.82rem; }
+    #como-trabajamos .surface { min-width:0; padding:24px; background:var(--navy); color:#fafcff; }
+    #como-trabajamos .surface .mini-label { color:var(--mint); }
+    #como-trabajamos .surface h3 { font-size:1.5rem; margin:8px 0 14px; }
+    #como-trabajamos .checklist { display:grid; gap:8px; list-style:none; padding:0; min-height:73px; }
+    #como-trabajamos .checklist li, #como-trabajamos .note { padding:10px 11px; border-radius:9px; background:var(--panel); border:1px solid var(--night-line); }
+    #como-trabajamos .checklist li { display:flex; gap:8px; align-items:center; font-weight:650; }
+    #como-trabajamos .checklist li::before { content:"✓"; color:var(--mint); font-weight:850; }
+    #como-trabajamos .checklist .empty { color:var(--night-muted); }
+    #como-trabajamos .checklist .empty::before { content:none; }
+    #como-trabajamos .note { margin-top:10px; color:var(--night-muted); font-size:.84rem; }
+    #como-trabajamos .phases { display:grid; gap:9px; list-style:none; padding:0; }
+    #como-trabajamos .phase { display:grid; grid-template-columns:30px 1fr; gap:8px; align-items:center; text-align:left; width:100%; padding:9px; min-height:52px; color:var(--ink); background:#f3f6fe; border:1px solid var(--line); border-radius:11px; }
+    #como-trabajamos .phase[aria-current=step] { background:var(--lilac); border-color:#a599d9; }
+    #como-trabajamos .phase b { display:grid; place-items:center; background:var(--navy); color:#fff; width:27px; height:27px; border-radius:50%; font-size:.79rem; }
+    #como-trabajamos .phase strong { font-size:.9rem; }
+    #como-trabajamos .phase-detail { min-height:197px; padding:14px; border:1px solid var(--night-line); border-radius:12px; background:var(--panel); }
+    #como-trabajamos .phase-detail h3 { margin-bottom:8px; }
+    #como-trabajamos .phase-detail p { color:var(--night-muted); }
+    #como-trabajamos .phase-detail .deliverable { display:grid; gap:3px; margin-top:12px; border-radius:8px; padding:10px; background:#203856; color:white; }
+    #como-trabajamos .deliverable small { color:var(--mint); font-weight:750; }
+    #como-trabajamos .chat-layout { display:grid; grid-template-columns:165px minmax(0,1fr) 212px; color:#fff; background:var(--navy); }
+    #como-trabajamos .inbox, #como-trabajamos .activity { min-width:0; padding:15px; }
+    #como-trabajamos .inbox { border-right:1px solid var(--night-line); }
+    #como-trabajamos .activity { border-left:1px solid var(--night-line); }
+    #como-trabajamos .inbox h3, #como-trabajamos .activity h3 { font-size:.91rem; margin-bottom:11px; }
+    #como-trabajamos .inbox-card { padding:8px; border-radius:9px; border:1px solid #507075; background:#193a45; }
+    #como-trabajamos .inbox-card b, #como-trabajamos .inbox-card small { display:block; }
+    #como-trabajamos .inbox-card small { color:#b9ded7; margin-top:4px; font-size:.72rem; }
+    #como-trabajamos .chat { min-width:0; display:grid; grid-template-rows:auto minmax(230px,1fr) auto auto; }
+    #como-trabajamos .chat-head { padding:11px 13px; border-bottom:1px solid var(--night-line); display:flex; align-items:center; gap:10px; }
+    #como-trabajamos .avatar { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:10px; background:var(--mint); color:#123c40; font-size:.88rem; font-weight:850; }
+    #como-trabajamos .chat-head strong, #como-trabajamos .chat-head small { display:block; }
+    #como-trabajamos .chat-head small { color:var(--night-muted); font-size:.74rem; }
+    #como-trabajamos .messages { min-height:230px; max-height:274px; overflow:auto; scrollbar-width:thin; scrollbar-color:#57749d #0a1b35; padding:13px; background:radial-gradient(circle at 2px 2px,#ffffff11 1px,transparent 1.6px) 0 0/15px 15px,#0a1b35; }
+    #como-trabajamos .message { margin-bottom:8px; display:flex; }
+    #como-trabajamos .message.from-visitor { justify-content:end; }
+    #como-trabajamos .bubble { max-width:91%; overflow-wrap:anywhere; padding:8px 10px; background:#202f4e; border:1px solid #3b4d70; border-radius:10px 10px 10px 3px; font-size:.83rem; }
+    #como-trabajamos .from-visitor .bubble { border-radius:10px 10px 3px 10px; color:#112e37; background:var(--mint); border-color:#8acebf; }
+    #como-trabajamos .bubble b { display:block; color:#bed1ef; font-size:.68rem; margin-bottom:3px; }
+    #como-trabajamos .from-visitor .bubble b { color:#2d5a55; }
+    #como-trabajamos .typing { display:flex; gap:4px; align-items:center; min-height:31px; }
+    #como-trabajamos .typing i { width:5px; height:5px; background:#9ec6e8; border-radius:50%; }
+    #como-trabajamos .typing i:nth-child(2) { animation-delay:.13s; }
+    #como-trabajamos .typing i:nth-child(3) { animation-delay:.26s; }
+    #como-trabajamos .composer { display:flex; align-items:center; gap:7px; border-top:1px solid var(--night-line); padding:10px 13px; }
+    #como-trabajamos .composer input { flex:1; min-width:0; color:#fff; background:#10213e; border:1px solid #51739c; border-radius:8px; padding:9px; min-height:44px; font-size:.82rem; }
+    #como-trabajamos .composer input::placeholder { color:#b6c6df; }
+    #como-trabajamos .send { padding:7px 11px; min-height:44px; border-radius:8px; border:0; color:#123c40; background:var(--mint); font-size:.82rem; font-weight:800; }
+    #como-trabajamos .send:disabled { opacity:.58; cursor:default; }
+    #como-trabajamos .event-log { display:grid; gap:6px; list-style:none; padding:0; max-height:295px; overflow:auto; }
+    #como-trabajamos .event-log li { background:var(--panel); border:1px solid var(--night-line); border-radius:8px; padding:7px; color:var(--night-muted); font-size:.75rem; }
+    #como-trabajamos .event-log li:first-child { color:#d7fff3; border-color:#528d87; }
+    #como-trabajamos .activity .help { margin-top:9px; color:var(--night-muted); font-size:.72rem; }
+    @media (prefers-reduced-motion:no-preference) {
+      #como-trabajamos .arrive { animation:bcbi-journey-arrive .32s cubic-bezier(.2,.65,.3,1) both; }
+      #como-trabajamos .message .bubble, #como-trabajamos .event-log li { animation:bcbi-journey-arrive .26s ease-out both; }
+      #como-trabajamos .typing i { animation:bcbi-journey-pulse .85s ease-in-out infinite alternate; }
+      #como-trabajamos .send.tapped { animation:bcbi-journey-tap .26s ease-out; }
+    }
+    @keyframes bcbi-journey-arrive { from { opacity:.28; translate:0 8px; } to { opacity:1; translate:none; } }
+    @keyframes bcbi-journey-pulse { to { opacity:.36; translate:0 -3px; } }
+    @keyframes bcbi-journey-tap { 35% { transform:scale(.89); box-shadow:0 0 0 4px #b9f4e770; } }
+    @media (max-width:760px) {
+      #como-trabajamos .chat-layout { grid-template-columns:minmax(0,1fr) 175px; }
+      #como-trabajamos .inbox { display:none; }
+    }
+    @media (max-width:550px) {
+      #como-trabajamos .layout, #como-trabajamos .chat-layout { grid-template-columns:1fr; }
+      #como-trabajamos .selection, #como-trabajamos .surface { padding:15px; }
+      #como-trabajamos .selection, #como-trabajamos .activity { border:0; }
+      #como-trabajamos .chat { grid-template-rows:auto minmax(190px,1fr) auto auto; }
+      #como-trabajamos .messages { min-height:190px; max-height:210px; }
+      #como-trabajamos .activity { border-top:1px solid var(--night-line); }
+      #como-trabajamos .event-log { max-height:130px; }
+    }
+    #como-trabajamos .journey-frame { background:var(--navy); color:var(--white); border-radius:23px; overflow:hidden; }
+    #como-trabajamos .journey-steps { display:flex; flex-wrap:wrap; gap:6px; padding:14px 22px; border-bottom:1px solid #3b4968; }
+    #como-trabajamos .journey-steps button { min-height:43px; background:transparent; color:#d5dff6; border:0; border-radius:999px; padding:.45rem 1rem; font-size:.87rem; font-weight:700; }
+    #como-trabajamos .journey-steps button:hover { background:#8eaef01b; }
+    #como-trabajamos .journey-steps button[aria-selected=true] { background:#b9f4e7; color:#0b1730; }
+    #como-trabajamos .journey-stage {
+      display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1fr); align-items:start;
+      gap:clamp(22px,4.5vw,66px); padding:var(--journey-pad,clamp(24px,3.5vw,50px)); padding-bottom:0;
+    }
+    #como-trabajamos .stage-copy h2 { max-width:15ch; font-size:clamp(1.95rem,3.85vw,3.45rem); line-height:1.05; font-weight:750; letter-spacing:-.042em; }
+    #como-trabajamos .stage-copy p { margin-top:15px; color:#ced7ef; font-size:clamp(.8rem,1.35vw,1.18rem); }
+    #como-trabajamos .stage-preview { min-width:0; min-height:338px; border-radius:13px; overflow:hidden; background:#f3f7fe; color:#101b34; }
+    #como-trabajamos .preview-label { display:flex; align-items:center; gap:10px; padding:11px clamp(12px,2.2vw,24px); background:#dce9fd; color:#244575; font-size:clamp(.64rem,.9vw,.8rem); text-transform:uppercase; font-weight:800; }
+    #como-trabajamos .preview-label::before { content:""; width:8px; height:8px; flex:none; background:#255caa; border-radius:50%; box-shadow:0 0 0 3px #f3f7fe; }
+    #como-trabajamos .frames { display:flex; gap:4px; padding:4px var(--journey-pad,clamp(24px,3.5vw,50px)) 8px; }
+    #como-trabajamos .frames button { display:grid; place-items:center; width:39px; min-height:44px; border:0; background:transparent; padding:0 7px; }
+    #como-trabajamos .frames span { display:block; overflow:hidden; height:3px; width:100%; border-radius:9px; background:#526b91; }
+    #como-trabajamos .frames button[aria-pressed=true] span, #como-trabajamos .frames button[data-complete] span { background:#89b2dd; }
+    #como-trabajamos .frames i { display:block; width:100%; height:100%; transform:scaleX(0); transform-origin:left; background:#b9f4e7; }
+    #como-trabajamos .stage-preview .layout { grid-template-columns:minmax(0,1fr); }
+    #como-trabajamos .stage-preview .selection { padding:12px; border:0; }
+    #como-trabajamos .stage-preview .selection h3 { font-size:.95rem; margin-bottom:7px; }
+    #como-trabajamos .stage-preview .option { min-height:56px; padding:7px; cursor:default; }
+    #como-trabajamos .stage-preview .option strong { font-size:.79rem; }
+    #como-trabajamos .stage-preview .option small { font-size:.7rem; margin-top:3px; }
+    #como-trabajamos .stage-preview .surface { padding:12px; background:#e5edfc; color:#102346; }
+    #como-trabajamos .stage-preview .surface .mini-label { color:#244575; font-size:.62rem; }
+    #como-trabajamos .stage-preview .surface h3 { margin:4px 0 7px; font-size:1.04rem; }
+    #como-trabajamos .stage-preview .checklist { display:flex; flex-wrap:wrap; min-height:31px; gap:5px; }
+    #como-trabajamos .stage-preview .checklist li { color:#123c40; background:#dff6ef; border-color:#addacc; padding:5px 7px; font-size:.72rem; }
+    #como-trabajamos .stage-preview .checklist li::before { color:#136453; }
+    #como-trabajamos .stage-preview .checklist .empty { color:#405676; background:#f3f7fe; border-color:#cad6eb; }
+    #como-trabajamos .stage-preview .note { margin-top:6px; padding:0; border:0; background:none; color:#3d5377; font-size:.72rem; }
+    #como-trabajamos .stage-preview .phases { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+    #como-trabajamos .stage-preview .phase { display:flex; flex-direction:column; align-items:start; gap:4px; height:100%; padding:6px; min-height:64px; }
+    #como-trabajamos .stage-preview .phase b { width:21px; height:21px; font-size:.67rem; }
+    #como-trabajamos .stage-preview .phase strong { font-size:.68rem; line-height:1.2; }
+    #como-trabajamos .stage-preview .phase-detail { min-height:143px; padding:11px; background:#f3f7fe; border-color:#cad6eb; }
+    #como-trabajamos .stage-preview .phase-detail p { color:#31476c; font-size:.77rem; }
+    #como-trabajamos .stage-preview .phase-detail .deliverable { margin-top:8px; padding:7px; background:#d8f4eb; color:#184f43; }
+    #como-trabajamos .stage-preview .deliverable small { color:#225e52; font-size:.68rem; }
+    #como-trabajamos .stage-preview .deliverable strong { font-size:.8rem; }
+    #como-trabajamos .stage-preview .chat-layout { grid-template-columns:minmax(0,1fr) minmax(105px,29%); }
+    #como-trabajamos .stage-preview .inbox { display:none; }
+    #como-trabajamos .stage-preview .chat { grid-template-rows:auto minmax(142px,1fr) auto; }
+    #como-trabajamos .stage-preview .chat-head { padding:7px 8px; }
+    #como-trabajamos .stage-preview .chat-head strong { font-size:.78rem; }
+    #como-trabajamos .stage-preview .chat-head small { font-size:.66rem; }
+    #como-trabajamos .stage-preview .avatar { width:26px; height:26px; font-size:.72rem; }
+    #como-trabajamos .stage-preview .messages { padding:7px; min-height:142px; max-height:171px; }
+    #como-trabajamos .stage-preview .bubble { font-size:.71rem; padding:6px 7px; }
+    #como-trabajamos .stage-preview .composer { padding:6px; gap:4px; }
+    #como-trabajamos .stage-preview .composer input, #como-trabajamos .stage-preview .send { min-height:34px; font-size:.72rem; }
+    #como-trabajamos .stage-preview .send { display:grid; align-items:center; cursor:default; }
+    #como-trabajamos .stage-preview .activity { display:block; padding:9px 7px; }
+    #como-trabajamos .stage-preview .activity h3 { font-size:.71rem; margin-bottom:5px; }
+    #como-trabajamos .stage-preview .event-log { max-height:165px; }
+    #como-trabajamos .stage-preview .event-log li, #como-trabajamos .stage-preview .activity .help { font-size:.64rem; }
+    @media (min-width:721px) {
+      #como-trabajamos #paso-asesoria .stage-copy h2 { max-width:17ch; }
+      #como-trabajamos #paso-asesoria .stage-copy p {
+        margin-top:20px; max-width:38ch; line-height:1.55;
+        font-size:clamp(.98rem,1.55vw,1.29rem); font-weight:500;
+      }
+    }
+    @media (max-width:1100px) {
+      #como-trabajamos .stage-preview .chat-layout { grid-template-columns:minmax(0,1fr); }
+      #como-trabajamos .stage-preview .activity { border:0; border-top:1px solid var(--night-line); }
+      #como-trabajamos .stage-preview .event-log li:not(:first-child), #como-trabajamos .stage-preview .activity .help { display:none; }
+      #como-trabajamos .stage-preview .event-log { min-height:30px; }
+    }
+    @media (max-width:720px) {
+      #como-trabajamos .journey-frame { --journey-pad:16px; }
+      #como-trabajamos .journey-steps { display:grid; grid-template-columns:1fr 1.15fr .8fr; padding:7px; gap:3px; }
+      #como-trabajamos .journey-steps button { font-size:.72rem; line-height:1.16; padding-inline:.26rem; }
+      #como-trabajamos .journey-stage { grid-template-columns:1fr; gap:16px; }
+      #como-trabajamos .stage-copy h2 { font-size:clamp(1.55rem,6.7vw,2rem); }
+      #como-trabajamos .stage-copy p { margin-top:10px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -561,7 +954,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <span class="orbit"></span><span class="orbit"><i></i></span><span class="orbit"><i></i></span><span class="orbit"></span>
+          <span class="orbit"><i class="satellite" style="--dot-x:25%;--dot-y:7%;--dot-size:4px"></i><i class="satellite" style="--dot-x:85%;--dot-y:85%;--dot-glow:#9b8cff"></i></span>
+          <span class="orbit"><i></i><i class="satellite" style="--dot-x:13%;--dot-y:84%;--dot-glow:#bfa6ff;--dot-size:4px"></i></span>
+          <span class="orbit"><i></i><i class="satellite" style="--dot-x:76%;--dot-y:7%;--dot-size:6px"></i></span>
+          <span class="orbit"><i class="satellite" style="--dot-x:50%;--dot-y:100%;--dot-glow:#a498ff"></i></span>
           <span class="symbol"></span>
         </div>
       </div>
@@ -573,95 +969,63 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <h2 id="journey-title">De la idea <span class="headline-break">al desarrollo.</span></h2>
         <p>Así puede avanzar un proyecto con BC &amp; BI, desde la primera conversación hasta una solución que se pueda probar.</p>
       </div>
-      <div class="journey-frame on-dark">
-        <noscript><nav class="fallback-stages" aria-label="Etapas de trabajo">
-          <a href="#paso-asesoria">Primera asesoría</a>
-          <a href="#paso-estructura">Estructura del proyecto</a>
-          <a href="#paso-desarrollo">Desarrollo</a>
-        </nav></noscript>
-        <div class="journey-steps" role="tablist" aria-label="Etapas de trabajo" hidden>
+      <div class="journey-frame on-dark"><div class="journey-steps" role="tablist" aria-label="Etapas de trabajo">
           <button type="button" role="tab" id="tab-asesoria" aria-selected="true" aria-controls="paso-asesoria">Primera asesoría</button>
           <button type="button" role="tab" id="tab-estructura" aria-selected="false" aria-controls="paso-estructura" tabindex="-1">Estructura del proyecto</button>
           <button type="button" role="tab" id="tab-desarrollo" aria-selected="false" aria-controls="paso-desarrollo" tabindex="-1">Desarrollo</button>
+        </div><section id="paso-asesoria" class="journey-stage" role="tabpanel" aria-labelledby="tab-asesoria"><div class="stage-copy"><h2>Cuéntanos qué quieres resolver.</h2><p>En la primera asesoría hablamos de tu idea, de las personas a las que ayudaría y de lo que necesitas para dar el siguiente paso.</p></div><div class="stage-preview"><p class="preview-label">Servicios para tu negocio</p><div class="layout">
+        <div class="selection">
+          <h3>Servicios digitales</h3>
+          <div class="option-grid" aria-label="Necesidades" role="group">
+            <div class="option"><strong>Página web</strong><small>Presenta tus productos o servicios.</small></div>
+            <div class="option"><strong>Dominio</strong><small>Define la dirección de tu sitio.</small></div>
+            <div class="option"><strong>Aplicación web</strong><small>Digitaliza una tarea de tu negocio.</small></div>
+            <div class="option"><strong>Chatbot</strong><small>Automatiza respuestas frecuentes.</small></div>
+          </div>
+          <p class="help">El ejemplo combina varios servicios.</p>
         </div>
-        <div id="paso-asesoria" class="journey-stage" role="tabpanel" aria-labelledby="tab-asesoria" tabindex="0">
-          <div class="stage-copy"><h3>Cuéntanos qué quieres resolver.</h3><p>En la primera asesoría hablamos de tu idea, de las personas a las que ayudaría y de lo que necesitas para dar el siguiente paso.</p></div>
-          <div class="stage-preview">
-            <p class="preview-label">Ejemplo de primera asesoría</p>
-            <input hidden type="radio" class="preview-choice choice-1" name="vista-asesoria" id="vista-asesoria-1" checked>
-            <label hidden class="preview-option" for="vista-asesoria-1">Idea</label>
-            <input hidden type="radio" class="preview-choice choice-2" name="vista-asesoria" id="vista-asesoria-2">
-            <label hidden class="preview-option" for="vista-asesoria-2">Pregunta inicial</label>
-            <input hidden type="radio" class="preview-choice choice-3" name="vista-asesoria" id="vista-asesoria-3">
-            <label hidden class="preview-option" for="vista-asesoria-3">Primer paso</label>
-            <dl class="journey-scene" hidden>
-              <div><dt>Idea</dt><dd>Solicitar en línea un servicio a domicilio.</dd></div>
-            </dl>
-            <dl class="journey-scene" hidden>
-              <div><dt>Idea</dt><dd>Solicitar en línea un servicio a domicilio.</dd></div>
-              <div><dt>Pregunta inicial</dt><dd>¿Qué necesita saber el cliente para solicitarlo?</dd></div>
-            </dl>
-            <dl class="journey-scene">
-              <div><dt>Idea</dt><dd>Solicitar en línea un servicio a domicilio.</dd></div>
-              <div><dt>Pregunta inicial</dt><dd>¿Qué necesita saber el cliente para solicitarlo?</dd></div>
-              <div><dt>Primer paso</dt><dd>Definir qué mostrar antes de aceptar reservas.</dd></div>
-            </dl>
+        <div class="surface">
+          <p class="mini-label">Primera asesoría</p>
+          <h3>Lo que vamos a revisar</h3>
+          <ul class="checklist" aria-live="polite"></ul>
+          <p class="note" id="needs-note">Selecciona un servicio para preparar los temas de la asesoría.</p>
+        </div>
+      </div></div></section><section id="paso-estructura" class="journey-stage" role="tabpanel" aria-labelledby="tab-estructura" hidden><div class="stage-copy"><h2>Define el alcance de tu proyecto.</h2><p>Organizamos la oferta, el público y el canal para delimitar el primer alcance.</p></div><div class="stage-preview"><p class="preview-label">Asesoría de planeación</p><div class="layout">
+        <div class="selection">
+          <h3>Fases de planeación</h3>
+          <ol class="phases">
+            <li><div class="phase"><b>1</b><strong>Diagnóstico y objetivo</strong></div></li>
+            <li><div class="phase"><b>2</b><strong>Alcance y prioridades</strong></div></li>
+            <li><div class="phase"><b>3</b><strong>Plan y validación</strong></div></li>
+          </ol>
+        </div>
+        <div class="surface">
+          <div id="phase-detail" class="phase-detail" aria-live="polite">
+            <p class="mini-label" id="phase-label"></p>
+            <h3 id="phase-title"></h3>
+            <p id="phase-text"></p>
+            <div class="deliverable"><small>Entregable de la fase</small><strong id="phase-result"></strong></div>
           </div>
         </div>
-        <div id="paso-estructura" class="journey-stage" role="tabpanel" aria-labelledby="tab-estructura" tabindex="0">
-          <div class="stage-copy"><h3>Define el alcance de tu proyecto.</h3><p>Organizamos la oferta, el público y el canal para delimitar el primer alcance.</p></div>
-          <div class="stage-preview">
-            <p class="preview-label">Ejemplo de estructura del proyecto</p>
-            <input hidden type="radio" class="preview-choice choice-1" name="vista-estructura" id="vista-estructura-1" checked>
-            <label hidden class="preview-option" for="vista-estructura-1">Inicio</label>
-            <input hidden type="radio" class="preview-choice choice-2" name="vista-estructura" id="vista-estructura-2">
-            <label hidden class="preview-option" for="vista-estructura-2">Oferta y público</label>
-            <input hidden type="radio" class="preview-choice choice-3" name="vista-estructura" id="vista-estructura-3">
-            <label hidden class="preview-option" for="vista-estructura-3">Canal</label>
-            <dl class="journey-scene" hidden>
-              <div><dt>Servicio a domicilio</dt><dd>Una idea inicial toma forma.</dd></div>
-            </dl>
-            <dl class="journey-scene" hidden>
-              <div><dt>Oferta</dt><dd>Servicio a domicilio con horario confirmado.</dd></div>
-              <div><dt>Público</dt><dd>Personas que prefieren agendar desde casa.</dd></div>
-            </dl>
-            <dl class="journey-scene">
-              <div><dt>Oferta</dt><dd>Servicio a domicilio con horario confirmado.</dd></div>
-              <div><dt>Público</dt><dd>Personas que prefieren agendar desde casa.</dd></div>
-              <div><dt>Canal</dt><dd>Página web para solicitar una visita.</dd></div>
-            </dl>
+      </div></div></section><section id="paso-desarrollo" class="journey-stage" role="tabpanel" aria-labelledby="tab-desarrollo" hidden><div class="stage-copy"><h2>Lleva la propuesta a la práctica.</h2><p>Construimos una primera versión para probar la experiencia antes de seguir desarrollando.</p></div><div class="stage-preview"><p class="preview-label">Chatbot de atención</p><div class="chat-layout">
+        <aside class="inbox" aria-label="Bandeja de entrada">
+          <h3>Conversaciones</h3>
+          <div class="inbox-card"><b>Visitante</b><small>Chat del sitio</small></div>
+        </aside>
+        <div class="chat">
+          <div class="chat-head"><span class="avatar" aria-hidden="true">BI</span><div><strong>Asistente BC &amp; BI</strong><small id="chat-status" role="status">Esperando mensaje</small></div></div>
+          <div class="messages" role="log" aria-label="Conversación" aria-live="polite"></div>
+          <div class="composer">
+            <input id="message" type="text" placeholder="Escribe un mensaje…" aria-label="Mensaje de la simulación" readonly tabindex="-1">
+            <span class="send" aria-hidden="true">Enviar</span>
           </div>
         </div>
-        <div id="paso-desarrollo" class="journey-stage" role="tabpanel" aria-labelledby="tab-desarrollo" tabindex="0">
-          <div class="stage-copy"><h3>Lleva la propuesta a la práctica.</h3><p>Construimos una primera versión para probar la experiencia antes de seguir desarrollando.</p></div>
-          <div class="stage-preview">
-            <p class="preview-label">Ejemplo de desarrollo</p>
-            <input hidden type="radio" class="preview-choice choice-1" name="vista-desarrollo" id="vista-desarrollo-1" checked>
-            <label hidden class="preview-option" for="vista-desarrollo-1">Reserva</label>
-            <input hidden type="radio" class="preview-choice choice-2" name="vista-desarrollo" id="vista-desarrollo-2">
-            <label hidden class="preview-option" for="vista-desarrollo-2">Horario</label>
-            <input hidden type="radio" class="preview-choice choice-3" name="vista-desarrollo" id="vista-desarrollo-3">
-            <label hidden class="preview-option" for="vista-desarrollo-3">Confirmación</label>
-            <dl class="journey-scene" hidden>
-              <div><dt>Reserva tu visita</dt><dd>Consulta horarios y solicita un servicio.</dd></div>
-            </dl>
-            <dl class="journey-scene" hidden>
-              <div><dt>Elige un horario</dt><dd class="time-slots"><span>09:30</span><span class="selected">10:30</span><span>12:00</span></dd></div>
-            </dl>
-            <dl class="journey-scene">
-              <div><dt class="confirmed">✓ Visita confirmada</dt><dd>Tu visita quedó reservada a las 10:30.</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="journey-controls" hidden>
-          <div class="journey-timeline" role="group" aria-label="Cuadros de la demostración">
-            <button type="button" aria-label="Cuadro 1 de 3" aria-pressed="true"><span aria-hidden="true"></span></button>
-            <button type="button" aria-label="Cuadro 2 de 3" aria-pressed="false"><span aria-hidden="true"></span></button>
-            <button type="button" aria-label="Cuadro 3 de 3" aria-pressed="false"><span aria-hidden="true"></span></button>
-          </div>
-          <button type="button" class="journey-play">Pausar</button>
-        </div>
-      </div>
+        <aside class="activity" aria-label="Actividad de la conversación">
+          <h3>Actividad del chat</h3>
+          <ul class="event-log" aria-live="polite"><li>Esperando un mensaje</li></ul>
+          <p class="help">Simulación local con respuestas de ejemplo.</p>
+        </aside>
+      </div></div></section><div class="frames" role="group" aria-label="Momentos de la animación"><button type="button" aria-label="Momento 1 de 3" aria-pressed="true"><span><i aria-hidden="true"></i></span></button><button type="button" aria-label="Momento 2 de 3" aria-pressed="false"><span></span></button><button type="button" aria-label="Momento 3 de 3" aria-pressed="false"><span></span></button></div></div>
     </div>
   </section>
     <section id="proyectos" class="section portfolio" aria-labelledby="portfolio-title">
@@ -679,7 +1043,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             
             <p>Una aplicación para que personas adultas mayores y sus familias encuentren especialistas en geriatría cerca de su ubicación.</p>
           </div>
-          <figure class="device" aria-label="Marco ilustrativo de teléfono"><div class="screen" aria-hidden="true"></div></figure>
+          <figure class="project-demo" aria-label="Demostración de Gerovia">
+            <div class="app-handset"><div class="device"><div class="screen">
+              <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+              <div class="appbar"><span>Gerovia</span><div class="app-progress" role="img" aria-label="Escena 1 de 3"><span aria-hidden="true" data-active></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div>
+              <div class="app-scenes" id="project-screen-0">
+                <div class="app-scene"><div class="content"><p class="eyebrow">Profesionales</p><p class="title">Encuentra atención cerca de ti</p><div class="field"><small>Especialidad</small><b>Médico geriatra ▾</b></div><div class="field"><small>Zona</small><b>Morelia, Michoacán</b></div><div class="field"><small>Distancia</small><b>Hasta 5 km</b></div><button class="cta" type="button" disabled>Buscar profesionales</button></div><div class="nav"><span>Inicio</span><b>Profesionales</b><span>Farmacias</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Búsqueda · Morelia</p><p class="title">Profesionales cerca de ti</p><div class="map" role="img" aria-label="Mapa ilustrativo de Morelia con dos especialistas y una ruta"><span class="map-label">Zona de búsqueda</span><span class="pin">•</span><span class="pin second">•</span></div><div class="row"><b>Dra. E. Vega</b><span class="chip">2.4 km</span></div><div class="row"><b>Dr. J. Ríos</b><span class="chip">4.1 km</span></div><button class="cta" type="button" disabled>Ver perfil</button></div><div class="nav"><span>Inicio</span><b>Profesionales</b><span>Farmacias</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Perfil de ejemplo</p><p class="title">Dra. Elena Vega</p><div class="row"><span class="avatar">EV</span><div><b>Geriatría</b><small>Perfil verificado</small></div></div><div class="field"><small>Modalidad</small><b>Consulta presencial</b></div><div class="field"><small>Zona</small><b>Morelia, Michoacán</b></div><button class="cta" type="button" disabled>Volver al directorio</button></div><div class="nav"><span>Inicio</span><b>Profesionales</b><span>Farmacias</span></div></div>
+              </div>
+              </div></div>
+              <button class="app-playback" type="button" aria-label="Reproducción de la demo de Gerovia" aria-controls="project-screen-0" hidden><span aria-hidden="true"></span></button>
+            </div>
+          </figure>
         </article>
         <article id="autoflash" class="feature feature-reverse" aria-labelledby="autoflash-title">
           <div class="feature-copy">
@@ -689,7 +1065,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             
             <p>Una aplicación para solicitar un cambio de aceite y filtro a domicilio. El técnico realiza el servicio con un kit adecuado para tu vehículo.</p>
           </div>
-          <figure class="device" aria-label="Marco ilustrativo de teléfono"><div class="screen" aria-hidden="true"></div></figure>
+          <figure class="project-demo" aria-label="Demostración de AutoFlash">
+            <div class="app-handset"><div class="device"><div class="screen">
+              <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+              <div class="appbar"><span>AutoFlash</span><div class="app-progress" role="img" aria-label="Escena 1 de 3"><span aria-hidden="true" data-active></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div>
+              <div class="app-scenes" id="project-screen-1">
+                <div class="app-scene"><div class="content"><p class="eyebrow">Servicio a domicilio</p><p class="title">Cambio de aceite y filtro</p><div class="field"><small>Vehículo</small><b>Sedán · 2021</b></div><div class="row"><b>Aceite de motor</b><span class="chip">Incluido</span></div><div class="row"><b>Filtro compatible</b><span class="chip">Incluido</span></div><div class="panel">El técnico lleva el kit para tu vehículo.</div><button class="cta" type="button" disabled>Elegir horario</button></div><div class="nav"><b>Servicio</b><span>Agenda</span><span>Resumen</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Agenda</p><p class="title">Programa tu visita</p><div class="field"><small>Zona de la visita</small><b>Morelia, Michoacán</b></div><div class="field"><small>Día de ejemplo</small><b>Viernes 18</b></div><div class="times"><span>09:00</span><span class="sel">10:30</span><span>12:00</span><span>16:00</span></div><button class="cta" type="button" disabled>Confirmar visita</button></div><div class="nav"><span>Servicio</span><b>Agenda</b><span>Resumen</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Resumen de solicitud</p><p class="title">Visita confirmada</p><div class="success">✓</div><div class="field"><small>Servicio</small><b>Cambio de aceite y filtro</b></div><div class="row"><b>Viernes 18</b><span class="chip">10:30 a. m.</span></div><div class="row"><b>Modalidad</b><span class="chip">A domicilio</span></div><button class="cta" type="button" disabled>Nueva solicitud</button></div><div class="nav"><span>Servicio</span><span>Agenda</span><b>Resumen</b></div></div>
+              </div>
+              </div></div>
+              <button class="app-playback" type="button" aria-label="Reproducción de la demo de AutoFlash" aria-controls="project-screen-1" hidden><span aria-hidden="true"></span></button>
+            </div>
+          </figure>
         </article>
         <article id="kaab" class="feature" aria-labelledby="kaab-title">
           <div class="feature-copy">
@@ -699,7 +1087,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <p class="award">Proyecto ganador en<br> INNOVAFEST Mérida 2026</p>
             <p>Escudo Digital para las Abejas, un proyecto de protección de apiarios con énfasis en la abeja melipona.</p>
           </div>
-          <figure class="device" aria-label="Marco ilustrativo de teléfono"><div class="screen" aria-hidden="true"></div></figure>
+          <figure class="project-demo" aria-label="Demostración de Kaab">
+            <div class="app-handset"><div class="device"><div class="screen">
+              <div class="status"><span>9:41</span><span>▮▮▮ ▰</span></div>
+              <div class="appbar"><span>Kaab</span><div class="app-progress" role="img" aria-label="Escena 1 de 3"><span aria-hidden="true" data-active></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div></div>
+              <div class="app-scenes" id="project-screen-2">
+                <div class="app-scene"><div class="content"><p class="eyebrow">Mapa y alertas</p><p class="title">Mi meliponario</p><div class="map" role="img" aria-label="Mapa ilustrativo del meliponario en Yucatán"><span class="map-label">Yucatán</span><span class="pin">•</span><span class="pin second">•</span></div><div class="row"><b>Sitio registrado</b><span class="chip">Activo</span></div><div class="field"><small>Zona de monitoreo</small><b>Meliponario 03</b></div><button class="cta" type="button" disabled>Ver aviso de ejemplo</button></div><div class="nav"><b>Mapa</b><span>Alertas</span><span>Lotes</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Alertas</p><p class="title">Riesgo cerca del sitio</p><div class="panel warn"><b>Aviso de incendio</b><br>Zona cercana a tu meliponario.</div><div class="map" role="img" aria-label="Mapa ilustrativo con un área de alerta cerca del meliponario en Yucatán"><span class="map-label">Área del aviso</span><span class="pin">•</span></div><div class="row"><b>Canal de aviso</b><span class="chip">WhatsApp</span></div><button class="cta" type="button" disabled>Consultar un lote</button></div><div class="nav"><span>Mapa</span><b>Alertas</b><span>Lotes</span></div></div>
+                <div class="app-scene" hidden><div class="content"><p class="eyebrow">Origen por lote</p><p class="title">Origen de la miel</p><div class="field"><small>Folio de ejemplo</small><b>KAAB-026</b></div><div class="panel"><span class="eyebrow">Origen documentado</span><br><span class="metric">Yucatán</span></div><div class="row"><b>Tipo de miel</b><span class="chip">Melipona</span></div><div class="row"><b>Estado</b><span class="chip">En revisión</span></div><button class="cta" type="button" disabled>Volver al mapa</button></div><div class="nav"><span>Mapa</span><span>Alertas</span><b>Lotes</b></div></div>
+              </div>
+              </div></div>
+              <button class="app-playback" type="button" aria-label="Reproducción de la demo de Kaab" aria-controls="project-screen-2" hidden><span aria-hidden="true"></span></button>
+            </div>
+          </figure>
         </article>
       </div>
     </section>
@@ -998,111 +1398,272 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     })();
 
     (() => {
-      const root = document.querySelector('.journey-frame');
-      const steps = root.querySelector('.journey-steps');
-      const tabs = [...steps.querySelectorAll('[role="tab"]')];
-      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-      const scenes = panels.map((panel) => [...panel.querySelectorAll('.journey-scene')]);
-      const controls = root.querySelector('.journey-controls');
-      const indicators = [...root.querySelectorAll('.journey-timeline button')];
-      const play = root.querySelector('.journey-play');
-      const progress = document.createElement('i');
-      const duration = 2000;
-      const lastScene = indicators.length - 1;
-      let stage = 0;
-      let scene = 0;
-      let remaining = duration;
-      let paused = reducedMotion.matches;
-      let visible = false;
-      let timer;
-      let deadline;
-      let animation;
-      let stopWatching;
+      const root = document.querySelector("#como-trabajamos .journey-frame");
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const tabs = Array.from(root.querySelectorAll('.journey-steps [role=tab]'));
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      let tabIndex = 0;
+      const options = Array.from(root.querySelectorAll('.option'));
+      const selected = new Set();
+      const list = root.querySelector('.checklist');
+      const needsNote = document.getElementById('needs-note');
+      const phaseButtons = Array.from(root.querySelectorAll('.phase'));
+      const phaseCard = document.getElementById('phase-detail');
+      const phases = [
+        ['Fase 1','Aclarar el objetivo','Revisamos qué necesita el negocio, quién usará la solución y cómo sabremos si funciona.','Objetivo y criterio de éxito'],
+        ['Fase 2','Definir la primera versión','Ordenamos las funcionalidades por prioridad y elegimos cuáles entran en la primera entrega.','Alcance y lista de prioridades'],
+        ['Fase 3','Acordar entregas y pruebas','Definimos el orden de trabajo, quién revisa cada entrega y cómo se probará con usuarios.','Plan por fases y criterios de validación']
+      ];
+      const messages = root.querySelector('.messages');
+      const activity = root.querySelector('.event-log');
+      const status = document.getElementById('chat-status');
+      const input = document.getElementById('message');
+      const send = root.querySelector('.send');
+      let chatTimer;
+      let announced = false;
 
-      function stopClock() {
-        if (timer !== undefined) remaining = Math.max(0, deadline - performance.now());
-        clearTimeout(timer);
-        timer = undefined;
-        if (animation) animation.cancel();
-        progress.style.transform = 'scaleX(' + (1 - remaining / duration) + ')';
+      function arrive(element) {
+        element.classList.remove('arrive');
+        if (reduced.matches) return;
+        void element.offsetWidth;
+        element.classList.add('arrive');
       }
 
-      function updateClock() {
-        stopClock();
-        play.textContent = scene === lastScene ? 'Repetir' : paused ? 'Reproducir' : 'Pausar';
-        if (scene === lastScene || paused || !visible || document.hidden) return;
-        const start = 'scaleX(' + (1 - remaining / duration) + ')';
-        if (!reducedMotion.matches && progress.animate) {
-          animation = progress.animate([{transform: start}, {transform: 'scaleX(1)'}], remaining);
+      function renderNeeds() {
+        list.replaceChildren();
+        options.forEach((button, index) => {
+          const chosen = selected.has(index);
+          button.toggleAttribute('data-selected', chosen);
+          if (!chosen) return;
+          const item = document.createElement('li');
+          item.textContent = button.querySelector('strong').textContent;
+          list.append(item);
+          arrive(item);
+        });
+        if (!selected.size) {
+          const item = document.createElement('li');
+          item.className = 'empty';
+          item.textContent = 'Aún no seleccionas servicios.';
+          list.append(item);
         }
-        deadline = performance.now() + remaining;
-        timer = setTimeout(() => {
-          timer = undefined;
-          renderScene(scene + 1);
-        }, remaining);
+        needsNote.textContent = selected.size ?
+          'En la asesoría revisamos el objetivo, lo que ya tienes y el siguiente paso.' :
+          'Selecciona un servicio para preparar los temas de la asesoría.';
       }
 
-      function renderScene(index) {
-        stopClock();
-        scene = index;
-        remaining = scene === lastScene ? 0 : duration;
-        scenes[stage].forEach((element, position) => { element.hidden = position !== scene; });
-        indicators.forEach((button, position) => {
-          button.setAttribute('aria-pressed', String(position === scene));
-          if (position < scene) button.setAttribute('data-complete', '');
-          else button.removeAttribute('data-complete');
+      function showPhase(index) {
+        const [label,title,text,result] = phases[index];
+        phaseButtons.forEach((phase, position) => {
+          if (position === index) phase.setAttribute('aria-current', 'step');
+          else phase.removeAttribute('aria-current');
         });
-        indicators[scene].firstElementChild.append(progress);
-        updateClock();
+        document.getElementById('phase-label').textContent = label;
+        document.getElementById('phase-title').textContent = title;
+        document.getElementById('phase-text').textContent = text;
+        document.getElementById('phase-result').textContent = result;
+        arrive(phaseCard);
       }
 
-      function selectStage(index) {
-        if (stopWatching) stopWatching();
-        visible = false;
-        paused = reducedMotion.matches;
-        stage = index;
-        tabs.forEach((tab, position) => {
-          const active = index === position;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-          panels[position].hidden = !active;
-        });
-        renderScene(0);
-        stopWatching = whenVisible(panels[index].querySelector('.stage-preview'), .5, (inView) => {
-          if (stage !== index) return;
-          visible = inView;
-          if (visible) root.dataset.ready = '';
-          updateClock();
-        });
+      function writeMessage(who, text) {
+        const item = document.createElement('div');
+        item.className = who === 'Tú' ? 'message from-visitor' : 'message';
+        const bubble = document.createElement('p');
+        bubble.className = 'bubble';
+        const sender = document.createElement('b');
+        sender.textContent = who;
+        bubble.append(sender, document.createTextNode(text));
+        item.append(bubble);
+        messages.append(item);
+        messages.scrollTop = messages.scrollHeight;
       }
 
-      tabs.forEach((tab, index) => tab.addEventListener('click', () => selectStage(index)));
-      steps.addEventListener('keydown', (event) => {
-        const destinations = {ArrowLeft: (stage + tabs.length - 1) % tabs.length, ArrowRight: (stage + 1) % tabs.length, Home: 0, End: tabs.length - 1};
-        if (!Object.prototype.hasOwnProperty.call(destinations, event.key)) return;
-        event.preventDefault();
-        selectStage(destinations[event.key]);
-        tabs[stage].focus();
-      });
-      indicators.forEach((button, index) => button.addEventListener('click', () => {
-        paused = true;
-        renderScene(index);
-      }));
-      play.addEventListener('click', () => {
-        if (scene === lastScene) {
-          paused = false;
-          renderScene(0);
-        } else {
-          paused = !paused;
-          updateClock();
+      function addEvent(text) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        activity.prepend(item);
+        while (activity.childElementCount > 5) activity.lastElementChild.remove();
+      }
+
+      function resetChat() {
+        clearTimeout(chatTimer);
+        chatTimer = undefined;
+        messages.replaceChildren();
+        activity.replaceChildren();
+        addEvent('Esperando un mensaje');
+        status.textContent = 'Esperando mensaje';
+        input.value = '';
+        send.classList.remove('tapped');
+        announced = false;
+        writeMessage('Asistente', '¡Hola! Cuéntame qué necesitas y te ayudo a identificar el siguiente paso.');
+      }
+
+      function draftReply(message) {
+        const text = message.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (/\b(persona|humano|alguien|asesor|equipo)\b/.test(text)) {
+          return ['Puedo dejar tu consulta para que la revise el equipo. ¿Qué tema quieres tratar en la asesoría?', 'Consulta marcada para revisión humana'];
         }
+        if (text.includes('dominio')) {
+          return ['Si ya tienes un dominio, podemos revisar cómo conectarlo a tu sitio. ¿Ya tienes una página publicada?', 'Respuesta sobre dominio enviada'];
+        }
+        if (text.includes('pagina') || text.includes('web') || text.includes('sitio')) {
+          return ['Podemos ayudarte con tu página web. ¿Quieres presentar tus servicios, recibir solicitudes o vender en línea?', 'Respuesta sobre página web enviada'];
+        }
+        if (text.includes('chatbot') || text.includes('whatsapp')) {
+          return ['Podemos diseñar un chatbot para responder preguntas frecuentes. ¿Qué consulta recibe más seguido tu negocio?', 'Respuesta sobre chatbot enviada'];
+        }
+        return ['Gracias por contármelo. ¿Tu prioridad es una página web, automatizar la atención o planear un proyecto?', 'Respuesta de orientación enviada'];
+      }
+
+      function deliver() {
+        const message = input.value.trim();
+        if (!message || chatTimer !== undefined) return;
+        input.value = '';
+        send.classList.remove('tapped');
+        void send.offsetWidth;
+        send.classList.add('tapped');
+        writeMessage('Tú', message);
+        if (!announced) activity.replaceChildren();
+        announced = true;
+        addEvent('Mensaje recibido');
+        status.textContent = 'El asistente está escribiendo';
+        const indicator = document.createElement('div');
+        indicator.className = 'message';
+        indicator.innerHTML = '<span class="bubble typing" aria-hidden="true"><i></i><i></i><i></i></span>';
+        messages.append(indicator);
+        messages.scrollTop = messages.scrollHeight;
+        const [reply, event] = draftReply(message);
+        chatTimer = setTimeout(() => {
+          chatTimer = undefined;
+          indicator.remove();
+          writeMessage('Asistente', reply);
+          addEvent(event);
+          status.textContent = 'Respuesta enviada';
+        }, reduced.matches ? 120 : 830);
+      }
+
+    const ticks = Array.from(root.querySelectorAll('.frames button'));
+    const progress = ticks[0].querySelector('i');
+    const slices = [
+      [0, 1300, 2800, 5000],
+      [0, 3300, 6600, 10000],
+      [0, 3300, 5200, 10000]
+    ];
+    let step = 0;
+    let visible = false;
+    let clock;
+    let bar;
+    let elapsed = 0;
+    let started = 0;
+    let draftFrame;
+    const chatPrompts = ['Necesito una página web','Ya tengo un dominio'];
+
+    function stopClock() {
+      if (clock !== undefined) elapsed += performance.now() - started;
+      clearTimeout(clock);
+      clock = undefined;
+      if (bar) bar.cancel();
+      bar = undefined;
+      if (draftFrame !== undefined) cancelAnimationFrame(draftFrame);
+      draftFrame = undefined;
+    }
+
+    function draw() {
+      ticks.forEach((button, index) => {
+        button.setAttribute('aria-pressed', String(step === index));
+        button.toggleAttribute('data-complete', index < step);
       });
-      onMotionChange(({matches}) => { paused = matches; updateClock(); });
-      document.addEventListener('visibilitychange', updateClock);
-      steps.hidden = false;
-      controls.hidden = false;
-      selectStage(0);
-    })();
+      ticks[step].firstElementChild.append(progress);
+      const length = slices[tabIndex][step + 1] - slices[tabIndex][step];
+      progress.style.transform = 'scaleX(' + Math.min(1, elapsed / length) + ')';
+    }
+
+    function runClock() {
+      stopClock();
+      draw();
+      if (reduced.matches || !visible || document.hidden) return;
+      const length = slices[tabIndex][step + 1] - slices[tabIndex][step];
+      const remaining = Math.max(0, length - elapsed);
+      if (progress.animate && remaining > 0) {
+        bar = progress.animate([{ transform: progress.style.transform }, { transform:'scaleX(1)' }], remaining);
+      }
+      started = performance.now();
+      clock = setTimeout(() => {
+        clock = undefined;
+        elapsed = 0;
+        if (step < 2) displayStep(step + 1);
+        else renderStage((tabIndex + 1) % tabs.length);
+      }, remaining);
+      if (tabIndex === 2 && step !== 1) paintDraft();
+    }
+
+    function paintDraft() {
+      draftFrame = undefined;
+      const number = step === 0 ? 0 : 1;
+      if (messages.querySelectorAll('.from-visitor').length > number) return;
+
+      const message = chatPrompts[number];
+      const moment = elapsed + performance.now() - started;
+      const count = Math.max(0, Math.min(message.length, Math.floor((moment - 135) / 46)));
+      if (count === message.length && moment >= 1510 && chatTimer === undefined) {
+        input.value = message;
+        deliver();
+        return;
+      }
+      const draft = message.slice(0, count);
+      if (input.value !== draft) input.value = draft;
+      draftFrame = requestAnimationFrame(paintDraft);
+    }
+
+    function displayStep(index) {
+      stopClock();
+      step = index;
+      elapsed = 0;
+      if (tabIndex === 0) {
+        selected.clear();
+        for (const service of [[0], [0, 1], [0, 1, 3]][index]) selected.add(service);
+        renderNeeds();
+      } else if (tabIndex === 1) {
+        showPhase(index);
+      } else {
+        if (index === 0) resetChat();
+        else if (!messages.querySelector('.from-visitor')) {
+          input.value = chatPrompts[0];
+          deliver();
+        }
+      }
+      runClock();
+    }
+
+    function renderStage(index, focus = false) {
+      stopClock();
+      if (tabIndex === 2) resetChat();
+      tabIndex = index;
+      tabs.forEach((tab, position) => {
+        const active = position === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[position].hidden = !active;
+      });
+      if (focus) tabs[index].focus();
+      displayStep(0);
+    }
+
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => renderStage(index)));
+    root.querySelector('.journey-steps').addEventListener('keydown', event => {
+      const key = { ArrowLeft:(tabIndex+2)%3, ArrowRight:(tabIndex+1)%3, Home:0, End:2 };
+      if (!Object.prototype.hasOwnProperty.call(key,event.key)) return;
+      event.preventDefault();
+      renderStage(key[event.key],true);
+    });
+    ticks.forEach((button, index) => button.addEventListener('click', () => displayStep(index)));
+    document.addEventListener('visibilitychange', runClock);
+    onMotionChange(runClock);
+    whenVisible(root, .14, inView => {
+      visible = inView;
+      runClock();
+    });
+    renderStage(0);
+  })();
 
     const regions = [...document.querySelectorAll('.region-select')];
     regions.forEach((button) => button.addEventListener('click', () => {
@@ -1130,6 +1691,318 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     bookingDialog.addEventListener('close', () => booking.focus());
 
+  </script>
+  <script>
+    (() => {
+      if (reducedMotion.matches || !CSS.supports('translate', '0 1px') ||
+          typeof Element.prototype.animate !== 'function') return;
+
+      const headings = [
+        '.section-intro:not(#proyectos .section-intro)', '#bcbi-services-preview .eyebrow', '#services-title',
+        '.presence-heading', '.contact-inner > div:first-child'
+      ].join(',');
+      const visuals = [
+        '.hero-art', '.journey-frame',
+        '#bcbi-services-preview .demo', '.about-photo', '.presence-map',
+        '.contact-sign .brand'
+      ].join(',');
+      const pending = new Set(document.querySelectorAll(headings + ',' + visuals));
+      const running = new Map();
+      const scroller = document.scrollingElement || document.documentElement;
+      let frame = null;
+
+      function reveal(block, start) {
+        pending.delete(block);
+        block.removeAttribute('data-bcbi-entry');
+        if (!start) return;
+
+        const animation = block.animate([start, {translate: '0 0', opacity: 1}], {
+          duration: 850,
+          easing: 'cubic-bezier(.28,.16,.28,1)'
+        });
+        animation.id = 'bcbi-section-enter';
+        running.set(block, animation);
+        const forget = () => running.delete(block);
+        animation.addEventListener('finish', forget, {once: true});
+        animation.addEventListener('cancel', forget, {once: true});
+      }
+
+      function update() {
+        frame = null;
+        const atEnd = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 2;
+        const entryLine = innerHeight * (atEnd ? 1 : .71);
+        const ready = [];
+
+        pending.forEach(block => {
+          const bounds = block.getBoundingClientRect();
+          const style = getComputedStyle(block);
+          const offset = Number.parseFloat(style.translate.split(' ')[1]) || 0;
+          if (bounds.top - offset > entryLine || bounds.bottom <= 0) return;
+          const start = block.contains(document.activeElement) ? null :
+            {translate: style.translate, opacity: style.opacity};
+          ready.push([block, start]);
+        });
+        ready.forEach(([block, start]) => reveal(block, start));
+        if (!pending.size) stopListening();
+      }
+
+      function queueUpdate() {
+        if (frame === null) frame = requestAnimationFrame(update);
+      }
+
+      function stopListening() {
+        window.removeEventListener('scroll', queueUpdate);
+        window.removeEventListener('resize', queueUpdate);
+        window.removeEventListener('pageshow', queueUpdate);
+      }
+
+      document.querySelector('main').addEventListener('focusin', event => {
+        const block = event.target.closest('[data-bcbi-entry]');
+        if (block) reveal(block);
+        running.forEach((animation, target) => {
+          if (target.contains(event.target)) animation.cancel();
+        });
+      });
+      onMotionChange(({matches}) => {
+        if (!matches) return;
+        pending.forEach(block => reveal(block));
+        running.forEach(animation => animation.cancel());
+        stopListening();
+      });
+
+      pending.forEach(block => {
+        block.setAttribute('data-bcbi-entry', block.matches(headings) ? 'heading' : 'visual');
+      });
+      window.addEventListener('scroll', queueUpdate, {passive: true});
+      window.addEventListener('resize', queueUpdate);
+      window.addEventListener('pageshow', queueUpdate);
+      queueUpdate();
+    })();
+  </script>
+  <script>
+    (() => {
+    document.querySelectorAll('.project-demo').forEach(demo => {
+      const screen = demo.querySelector('.app-scenes');
+      const scenes = Array.from(screen.querySelectorAll('.app-scene'));
+      const actions = scenes.map(scene => scene.querySelector('.cta'));
+      const playback = demo.querySelector('.app-playback');
+      const progress = demo.querySelector('.app-progress');
+      const bars = Array.from(progress.children);
+      const name = demo.querySelector('.appbar > span').textContent;
+      let current = 0;
+      let visible = false;
+      let requested = !reducedMotion.matches;
+      let manualTap = false;
+
+      function selectScene(index) {
+        current = index;
+        scenes.forEach((scene, position) => {
+          const active = position === index;
+          scene.hidden = !active;
+          scene.classList.toggle('entering', active && !reducedMotion.matches);
+        });
+        progress.setAttribute('aria-label', 'Escena ' + (current + 1) + ' de ' + scenes.length);
+        bars.forEach((bar, position) => {
+          bar.toggleAttribute('data-active', position === index);
+          bar.toggleAttribute('data-complete', position < index);
+        });
+      }
+
+      function syncPlayback() {
+        playback.toggleAttribute('data-paused', !requested);
+        playback.setAttribute('aria-label', (requested ? 'Pausar demo de ' : 'Reanudar demo de ') + name);
+        const playing = requested && visible && !manualTap && !document.hidden && !screen.contains(document.activeElement);
+        demo.toggleAttribute('data-playing', playing);
+      }
+
+      progress.addEventListener('animationend', event => {
+        if (manualTap || event.animationName !== 'app-progress-fill' || event.target !== bars[current]) return;
+        selectScene((current + 1) % scenes.length);
+      });
+      screen.addEventListener('focusin', syncPlayback);
+      screen.addEventListener('focusout', () => queueMicrotask(syncPlayback));
+      actions.forEach(button => {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          if (manualTap) return;
+
+          function advance() {
+            button.removeAttribute('data-tapped');
+            manualTap = false;
+            selectScene((current + 1) % scenes.length);
+            actions[current].focus({preventScroll: true});
+            syncPlayback();
+          }
+
+          if (reducedMotion.matches) {
+            advance();
+            return;
+          }
+          manualTap = true;
+          button.setAttribute('data-tapped', '');
+          syncPlayback();
+          const duration = Number.parseFloat(getComputedStyle(demo).getPropertyValue('--app-tap-duration'));
+          setTimeout(advance, duration);
+        });
+      });
+      playback.addEventListener('click', () => {
+        requested = !requested;
+        syncPlayback();
+      });
+      onMotionChange(({matches}) => {
+        requested = !matches;
+        syncPlayback();
+      });
+      document.addEventListener('visibilitychange', syncPlayback);
+      whenVisible(demo.querySelector('.device'), .44, inView => {
+        visible = inView;
+        syncPlayback();
+      });
+      syncPlayback();
+      playback.hidden = false;
+    });
+  })();
+  </script>
+  <script>
+    (() => {
+  const cityRoads = [
+    [[-8,34],[36,38],[78,42],[127,49],[183,56],[224,61],[264,69],[365,84]],
+    [[-10,173],[41,169],[78,157],[111,139],[146,122],[182,115],[222,114],[280,119],[367,140]],
+    [[-8,96],[38,101],[82,107],[133,115],[162,124],[192,142],[220,161],[258,182],[278,249]],
+    [[69,-10],[63,29],[55,64],[48,91],[36,127],[23,163],[3,200],[-8,241]],
+    [[174,-10],[173,32],[167,66],[155,101],[141,133],[121,171],[110,215],[102,250]],
+    [[265,-10],[262,34],[251,62],[234,91],[218,127],[199,160],[186,200],[180,247]],
+    [[340,-10],[329,26],[324,64],[307,117],[296,156],[282,205],[273,247]],
+    [[-10,208],[28,202],[65,190],[109,183],[160,176],[202,182],[246,197],[300,215],[368,231]]
+  ];
+  const cityLocal = [
+    [[27,-5],[21,30],[13,61],[2,84]],[[100,0],[96,27],[91,52],[82,78],[70,106],[58,146],[46,192],[32,239]],
+    [[137,-7],[128,25],[122,51],[114,77],[104,102],[92,129],[76,171],[65,212],[57,240]],
+    [[211,-8],[205,28],[196,71],[187,95],[167,141],[156,171],[144,207],[133,241]],
+    [[293,-9],[290,25],[279,55],[267,90],[254,127],[244,151],[225,189],[218,238]],
+    [[60,60],[114,67],[170,75],[228,84],[263,95],[319,106],[366,112]],
+    [[-7,128],[31,136],[74,139],[104,144],[128,152],[153,162],[177,167]],
+    [[8,218],[57,210],[109,202],[152,199],[195,206],[235,217],[279,232]],
+    [[210,146],[242,154],[293,169],[361,184]],[[172,23],[216,25],[268,31],[333,43]],
+    [[-6,17],[30,21],[77,27],[119,35],[173,37]],[[233,224],[297,240],[359,249]]
+  ];
+  const ruralRoads = [
+    [[-10,203],[24,178],[51,167],[75,157],[102,151],[132,134],[154,108],[177,89],[212,77],[252,62],[285,45],[318,30],[367,12]],
+    [[-8,50],[42,61],[79,79],[121,107],[151,114],[184,128],[215,150],[264,172],[299,189],[365,209]],
+    [[51,246],[63,212],[64,178],[72,148],[88,127],[103,115],[111,85],[120,47],[138,-9]],
+    [[239,-8],[235,34],[225,58],[217,83],[204,110],[201,144],[196,173],[187,206],[180,246]]
+  ];
+  const tracks = [
+    [[0,91],[39,92],[66,112],[79,120],[102,126]],[[9,129],[46,129],[75,137],[101,151]],
+    [[153,106],[158,72],[170,52],[183,18]],[[177,86],[194,98],[219,112],[252,123],[273,144],[278,177]],
+    [[216,154],[217,183],[230,210],[246,243]],[[283,45],[297,67],[303,96],[325,120],[362,141]],
+    [[105,150],[113,180],[126,214],[139,246]],[[-7,224],[27,219],[62,224],[95,235]],
+    [[261,172],[258,201],[279,219],[322,231],[359,237]],[[290,174],[306,151],[321,123]],
+    [[27,178],[18,154],[15,128]],[[132,134],[154,153],[181,160],[200,168]]
+  ];
+  function path(ctx, pts, close=false) {
+    ctx.beginPath();
+    pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    if(close)ctx.closePath();
+  }
+  function shape(ctx, pts, fill) { path(ctx,pts,true); ctx.fillStyle=fill; ctx.fill(); }
+  function line(ctx, pts, width, color) { path(ctx,pts); ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(); }
+  function roads(ctx, list, width, edge, fill) {
+    list.forEach(p=>line(ctx,p,width+1.75,edge));
+    list.forEach(p=>line(ctx,p,width,fill));
+  }
+  function label(ctx, value, x,y, {color='#50636d',size=11,angle=0,strong=false}={}){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    ctx.font=(strong?'750 ':'550 ')+size+'px "Segoe UI",sans-serif';
+    ctx.lineWidth=2.7;ctx.strokeStyle='#fafbf6';ctx.strokeText(value,0,0);
+    ctx.fillStyle=color;ctx.fillText(value,0,0);ctx.restore();
+  }
+  function disk(ctx,x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();}
+  function marker(ctx,x,y,color,kind='dot',size=1){
+    ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-4,-5,-11,-12,-11,-19);
+    ctx.arc(0,-19,11,Math.PI,0);ctx.bezierCurveTo(11,-12,4,-5,0,0);
+    ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+    if(kind==='plus'){
+      line(ctx,[[-4,-19],[4,-19]],2,'#fff');line(ctx,[[0,-23],[0,-15]],2,'#fff');
+    } else if(kind==='alert'){
+      line(ctx,[[0,-24],[0,-18]],2,'#26303a');disk(ctx,0,-15,1.2,'#26303a');
+    } else disk(ctx,0,-19,3.4,kind==='dark'?'#20272d':'#fff');
+    ctx.restore();
+  }
+  function city(ctx) {
+    ctx.fillStyle='#eff0e9';ctx.fillRect(0,0,360,246);
+    shape(ctx,[[41,93],[81,98],[69,127],[34,124]],'#cce6c8');
+    shape(ctx,[[225,44],[256,49],[245,72],[214,66]],'#d1e9cf');
+    shape(ctx,[[285,163],[321,173],[311,206],[280,197]],'#d6e9d0');
+    shape(ctx,[[6,181],[30,171],[37,189],[11,199]],'#cfe5c7');
+    shape(ctx,[[294,28],[318,32],[311,54],[286,50]],'#e1eacb');
+    for(let x=10;x<350;x+=12)for(let y=10;y<236;y+=10){
+      const n=(x*31+y*67)%37;
+      if(n<11)ctx.fillStyle='#e2e4da';else if(n<21)ctx.fillStyle='#e6e4db';else continue;
+      ctx.fillRect(x+(n%4),y+(n%5),4+n%5,3+n%4);
+    }
+    roads(ctx,cityLocal,3.8,'#dedfd6','#f9faf7');
+    roads(ctx,cityRoads.slice(2),6.3,'#d7dbd0','#fff');
+    roads(ctx,cityRoads.slice(0,2),9,'#ddceaa','#fff1c5');
+    label(ctx,'Morelia',12,75,{size:20,strong:true,color:'#29435b'});
+    label(ctx,'Centro',124,105,{size:13,strong:true});
+    label(ctx,'Calz. Madero',230,59,{size:10,angle:.22});
+    label(ctx,'Zona de búsqueda',12,220,{size:11});
+    label(ctx,'Jardín',31,119,{size:9,color:'#326643'});
+    const route=[[66,182],[110,175],[125,145],[146,122],[182,115],[222,114],[218,127]];
+    line(ctx,route,8,'#fff');line(ctx,route,4.8,'#398722');
+    disk(ctx,66,182,7,'#fff');disk(ctx,66,182,4,'#4d89ce');
+    marker(ctx,218,128,'#397116','plus',1.25);
+    marker(ctx,281,181,'#3274a6','plus',.97);
+  }
+  function country(ctx,alert) {
+    ctx.fillStyle='#eaf0de';ctx.fillRect(0,0,360,246);
+    [
+      [[0,0],[117,0],[105,49],[70,65],[0,40]],
+      [[155,0],[233,0],[224,45],[192,63],[148,50]],
+      [[261,0],[360,0],[360,72],[312,81],[278,49]],
+      [[0,137],[23,142],[46,162],[21,182],[0,188]],
+      [[109,151],[155,121],[178,147],[180,184],[152,221],[105,220],[95,180]],
+      [[237,126],[273,126],[300,148],[281,164],[246,155]],
+      [[211,190],[242,213],[271,222],[285,246],[187,246]],
+      [[322,160],[360,150],[360,193],[345,193]]
+    ].forEach((points,i)=>shape(ctx,points,i%2?'#cfe3c5':'#d6e7cd'));
+    const fields=[
+      [[34,76],[61,84],[41,124],[19,116]],[[48,88],[76,101],[68,122],[44,120]],
+      [[81,89],[103,95],[97,115],[79,110]],[[228,88],[260,81],[273,113],[246,119]],
+      [[267,78],[282,58],[300,83],[290,105]],[[288,199],[316,212],[306,225],[281,217]],
+      [[116,156],[143,138],[152,159],[131,179]],[[134,184],[154,165],[167,177],[154,197]]
+    ];
+    fields.forEach((pts,i)=>shape(ctx,pts,i%2?'#dce8be':'#e8e6bd'));
+    const grove=[[18,23],[35,31],[52,23],[83,31],[169,32],[190,24],[204,37],[299,22],[324,33],[347,43],[20,158],[15,168],[36,156],[141,191],[126,202],[162,209],[222,231],[236,228],[250,233],[335,166],[347,172]];
+    grove.forEach(([x,y],i)=>disk(ctx,x,y,2.4+i%3,'#abcea0'));
+    roads(ctx,tracks,2.6,'#d8d9c5','#fbfaf2');
+    roads(ctx,ruralRoads.slice(1),4,'#d4d7c2','#fffdf4');
+    roads(ctx,ruralRoads.slice(0,1),7,'#d7c798','#fff0bd');
+    label(ctx,'Yucatán',14,83,{size:18,strong:true,color:'#344f39'});
+    label(ctx,'Camino al apiario',105,129,{size:9,angle:-.48});
+    label(ctx,'Comunidad',32,197,{size:10,strong:true});
+    if(alert){
+      disk(ctx,245,127,42,'#ff9e1f3d');ctx.beginPath();ctx.arc(245,127,42,0,2*Math.PI);ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.strokeStyle='#b46b00';ctx.stroke();ctx.setLineDash([]);
+      marker(ctx,246,129,'#ffb82e','alert',1.18);
+      label(ctx,'Zona del aviso',231,187,{size:11,color:'#8a5100',strong:true});
+      marker(ctx,119,153,'#fec305','dark',.95);
+    } else {
+      marker(ctx,137,147,'#fec305','dark',1.20);
+      marker(ctx,266,80,'#e0a200','dark',.91);
+      label(ctx,'Meliponario 03',111,172,{size:11,strong:true,color:'#665408'});
+    }
+  }
+  document.querySelectorAll('.project-demo .map').forEach(block=>{
+    const canvas=document.createElement('canvas');canvas.width=720;canvas.height=492;canvas.setAttribute('aria-hidden','true');
+    block.prepend(canvas);
+    const ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.lineCap='round';ctx.lineJoin='round';
+    const isCity=!!block.closest('#gerovia');
+    if(isCity)city(ctx);else country(ctx,block.textContent.includes('Área del aviso'));
+    const note=document.createElement('small');note.className='map-scale';note.textContent='Mapa ilustrativo';block.append(note);
+  });
+})();
   </script>
 </body>
 </html>
